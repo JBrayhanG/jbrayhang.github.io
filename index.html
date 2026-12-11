@@ -3,45 +3,242 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JBrayhanG — Proyectos y Calculadoras Financieras</title>
+  <title>JBrayhanG — Herramientas Financieras y Conversores Web</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2317292521938938"
        crossorigin="anonymous"></script>
   <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-hover: #162033;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-accent: rgba(56, 189, 248, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 780px;
-      margin: 40px auto;
-      padding: 0 20px;
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #152238 0%, var(--bg) 55%);
+      color: var(--text);
       line-height: 1.6;
-      background: #0f172a;
-      color: #f8fafc;
+      min-height: 100vh;
     }
-    a { color: #38bdf8; }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header.topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 13, 22, 0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar-inner {
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .topbar-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .hero {
+      padding: 46px 0 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      max-width: 64ch;
+      font-size: 1.02rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 18px;
+      margin: 28px 0 36px;
+    }
+
     .card {
-      background: #1e293b;
-      padding: 20px;
-      border-radius: 12px;
-      margin: 20px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-accent);
+      background: var(--surface-hover);
+    }
+
+    .card-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ok);
+      margin-bottom: 8px;
+      display: block;
+    }
+
     .card h2 {
-      margin-top: 0;
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
     }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.94rem;
+    }
+
+    .card-cta:hover { text-decoration: underline; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 38px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
   </style>
 </head>
 <body>
-  <h1>JBrayhanG</h1>
-  <p>Sitio principal del proyecto y herramientas financieras.</p>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="https://jbrayhang.github.io/">JBrayhanG</a>
+      <span class="topbar-note">Herramientas web rápidas y transparentes</span>
+    </div>
+  </header>
 
-  <div class="card">
-    <h2>Calculadoras Financieras</h2>
-    <p>Accede a las calculadoras en USD y EUR:</p>
-    <p><a href="https://JBrayhanG.github.io/calculadoras-finanzas/">Ir a Calculadoras Financieras</a></p>
-  </div>
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Acceso directo · Sin registros ni instalaciones</div>
+      <h1>Calculadoras y Conversores en Línea</h1>
+      <p class="lead">
+        Utilidades prácticas pensadas para operar con claridad en el día a día: finanzas en USD y EUR, cobros en plataformas y cálculos rápidos.
+      </p>
+    </section>
 
-  <div class="card">
-    <h2>Comisiones y Pagos Freelance</h2>
-    <p>Calcula comisiones exactas de PayPal, Stripe y transferencias en USD y EUR al instante:</p>
-    <p><a href="https://jbrayhang.github.io/JBrayhanG-comisiones-freelance/">Ir a Comisiones y Pagos Freelance</a></p>
-  </div>
+    <section class="grid" aria-label="Proyectos disponibles">
+      <article class="card">
+        <div>
+          <span class="card-tag">Finanzas USD / EUR</span>
+          <h2>Calculadoras Financieras</h2>
+          <p>Simulaciones y herramientas financieras claras con enfoque orientativo para tomar decisiones con orden.</p>
+        </div>
+        <a class="card-cta" href="https://JBrayhanG.github.io/calculadoras-finanzas/">Abrir Calculadoras Financieras →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="card-tag">Cobros y tarifas</span>
+          <h2>Comisiones y Pagos Freelance</h2>
+          <p>Calcula cuánto recibes neto o cuánto debes facturar en PayPal, Stripe y transferencias en USD y EUR.</p>
+        </div>
+        <a class="card-cta" href="https://jbrayhang.github.io/JBrayhanG-comisiones-freelance/">Abrir Comisiones Freelance →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="card-tag">Cálculo rápido</span>
+          <h2>Conversores Rápidos</h2>
+          <p>Resuelve porcentajes, recargos, descuentos e impuestos al instante con desglose numérico limpio.</p>
+        </div>
+        <a class="card-cta" href="https://jbrayhang.github.io/conversores-rapidos/">Abrir Conversores Rápidos →</a>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 JBrayhanG · Uso informativo y orientativo</span>
+      <div class="footer-links">
+        <a href="https://jbrayhang.github.io/calculadoras-finanzas/privacidad.html">Privacidad</a>
+        <a href="https://jbrayhang.github.io/calculadoras-finanzas/terminos.html">Términos</a>
+        <a href="https://jbrayhang.github.io/calculadoras-finanzas/contacto.html">Contacto</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
