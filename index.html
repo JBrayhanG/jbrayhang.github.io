@@ -337,6 +337,67 @@
       font-size: 0.82rem;
       color: var(--muted);
     }
+
+    /* Bloqueo Anti-AdBlock */
+    #adblock-wall {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .adblock-card {
+      background: var(--surface);
+      color: var(--text);
+      max-width: 440px;
+      width: 100%;
+      padding: 28px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .adblock-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+    }
+
+    .adblock-card p {
+      margin: 0 0 20px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .adblock-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .adblock-btn:hover {
+      background: #1e293b;
+    }
+
+    .adblock-legal {
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .adblock-legal a {
+      color: var(--accent);
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
@@ -452,5 +513,50 @@
       </div>
     </div>
   </footer>
+
+  <!-- Aviso Anti-AdBlock -->
+  <div id="adblock-wall" role="dialog" aria-modal="true" aria-labelledby="adblock-title">
+    <div class="adblock-card">
+      <h2 id="adblock-title">Activa los anuncios para continuar</h2>
+      <p>
+        El acceso gratuito a estas herramientas se sostiene mediante publicidad. Detectamos que el script de anuncios está bloqueado o desactivado; desactiva tu bloqueador para este sitio y recarga.
+      </p>
+      <button type="button" class="adblock-btn" onclick="location.reload()">Ya lo desactivé, recargar</button>
+      <div class="adblock-legal">
+        <a href="https://jbrayhang.github.io/calculadoras-finanzas/privacidad.html">Privacidad</a> ·
+        <a href="https://jbrayhang.github.io/calculadoras-finanzas/terminos.html">Términos</a> ·
+        <a href="https://jbrayhang.github.io/calculadoras-finanzas/contacto.html">Contacto</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function checkAdsBlocked() {
+        const bait = document.createElement('div');
+        bait.className = 'adsbox ad-placement pub_300x250';
+        bait.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;';
+        document.body.appendChild(bait);
+
+        setTimeout(function () {
+          const baitHidden = !bait || bait.offsetParent === null || bait.offsetHeight === 0;
+          const scriptBlocked = !window.adsbygoogle;
+          if (bait) bait.remove();
+
+          if (scriptBlocked || baitHidden) {
+            const wall = document.getElementById('adblock-wall');
+            wall.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+          }
+        }, 1800);
+      }
+
+      if (document.readyState === 'complete') {
+        checkAdsBlocked();
+      } else {
+        window.addEventListener('load', checkAdsBlocked);
+      }
+    })();
+  </script>
 </body>
 </html>
