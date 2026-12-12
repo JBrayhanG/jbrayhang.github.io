@@ -172,7 +172,7 @@
 
     /* Sección de herramientas */
     .section {
-      padding: 44px 0;
+      padding: 44px 0 24px;
     }
 
     .section-head {
@@ -276,13 +276,49 @@
       background: #1e293b;
     }
 
+    /* Accesos directos a calculadoras individuales */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .quick-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, transform 0.15s ease, color 0.15s ease;
+    }
+
+    .quick-item:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .quick-arrow {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
     /* Bloque de transparencia */
     .methodology {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 26px;
-      margin-bottom: 48px;
+      margin: 24px 0 48px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -408,7 +444,7 @@
         <span>JBrayhanG · Finanzas &amp; Utilidades</span>
       </a>
       <nav class="nav-links" aria-label="Navegación principal">
-        <a href="https://JBrayhanG.github.io/calculadoras-finanzas/">Finanzas</a>
+        <a href="https://jbrayhang.github.io/calculadoras-finanzas/">Finanzas</a>
         <a href="https://jbrayhang.github.io/JBrayhanG-comisiones-freelance/">Comisiones</a>
         <a href="https://jbrayhang.github.io/conversores-rapidos/">Conversores</a>
         <a href="https://jbrayhang.github.io/calculadoras-finanzas/contacto.html">Contacto</a>
@@ -446,8 +482,8 @@
     <section class="section" aria-label="Herramientas disponibles">
       <div class="section-head">
         <div>
-          <h2>Herramientas disponibles</h2>
-          <p>Selecciona el módulo según el cálculo que necesites realizar.</p>
+          <h2>Módulos principales</h2>
+          <p>Selecciona el portal según el tipo de cálculo que necesites realizar.</p>
         </div>
       </div>
 
@@ -461,7 +497,7 @@
             <h3>Calculadoras Financieras</h3>
             <p>Simulaciones y cálculos financieros estructurados para evaluar escenarios, montos y proyecciones con claridad.</p>
           </div>
-          <a class="tool-link" href="https://JBrayhanG.github.io/calculadoras-finanzas/">Abrir herramienta</a>
+          <a class="tool-link" href="https://jbrayhang.github.io/calculadoras-finanzas/">Abrir herramienta</a>
         </article>
 
         <article class="tool-card">
@@ -487,6 +523,54 @@
           </div>
           <a class="tool-link" href="https://jbrayhang.github.io/conversores-rapidos/">Abrir herramienta</a>
         </article>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Acceso directo a calculadoras financieras">
+      <div class="section-head">
+        <div>
+          <h2>Calculadoras financieras directas</h2>
+          <p>Abre cada herramienta en un clic sin pasos intermedios.</p>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <a class="quick-item" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-tarifa-freelance-remoto.html">
+          <span>Tarifa por Hora Freelance</span>
+          <span class="quick-arrow">→</span>
+        </a>
+        <a class="quick-item" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-hipoteca-eeuu-espana.html">
+          <span>Cuota Hipotecaria (USD / EUR)</span>
+          <span class="quick-arrow">→</span>
+        </a>
+        <a class="quick-item" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-regla-50-30-20.html">
+          <span>Presupuesto 50/30/20</span>
+          <span class="quick-arrow">→</span>
+        </a>
+        <a class="quick-item" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-fondo-emergencia.html">
+          <span>Fondo de Emergencia</span>
+          <span class="quick-arrow">→</span>
+        </a>
+        <a class="quick-item" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-amortizacion-prestamo.html">
+          <span>Préstamo Personal y Cuotas</span>
+          <span class="quick-arrow">→</span>
+        </a>
+        <a class="quick-item" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-roi-inversion.html">
+          <span>Retorno de Inversión (ROI)</span>
+          <span class="quick-arrow">→</span>
+        </a>
+        <a class="quick-item" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-ahorro-jubilacion.html">
+          <span>Ahorro para Jubilación</span>
+          <span class="quick-arrow">→</span>
+        </a>
+        <a class="quick-item" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-punto-equilibrio.html">
+          <span>Punto de Equilibrio</span>
+          <span class="quick-arrow">→</span>
+        </a>
+        <a class="quick-item" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/interes-compuesto.html">
+          <span>Interés Compuesto</span>
+          <span class="quick-arrow">→</span>
+        </a>
       </div>
     </section>
 
