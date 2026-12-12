@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JBrayhanG · Herramientas Financieras y Calculadoras en Línea</title>
+  <title>JBrayhanG · Finanzas y Calculadoras Financieras</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2317292521938938"
        crossorigin="anonymous"></script>
   <style>
     :root {
       --bg: #f8fafc;
       --surface: #ffffff;
-      --surface-alt: #f1f5f9;
       --border: #e2e8f0;
       --border-hover: #94a3b8;
       --text: #0f172a;
@@ -19,8 +18,6 @@
       --primary: #0f172a;
       --accent: #0284c7;
       --accent-soft: #e0f2fe;
-      --ok-bg: #ecfdf5;
-      --ok-text: #065f46;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
     }
@@ -42,7 +39,7 @@
       padding: 0 24px;
     }
 
-    /* Barra superior institucional */
+    /* Barra superior */
     .navbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -52,7 +49,7 @@
     }
 
     .navbar-inner {
-      min-height: 68px;
+      min-height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -61,300 +58,160 @@
     }
 
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
       text-decoration: none;
       color: var(--text);
       font-weight: 700;
-      font-size: 1.08rem;
+      font-size: 1rem;
       letter-spacing: -0.02em;
     }
 
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
+    .brand span {
+      color: var(--muted);
+      font-weight: 500;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       flex-wrap: wrap;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .nav-links a {
       color: var(--text-secondary);
       text-decoration: none;
       font-weight: 500;
-      transition: color 0.15s ease;
     }
 
     .nav-links a:hover {
       color: var(--accent);
     }
 
-    /* Cabecera principal */
-    .hero {
-      padding: 56px 0 40px;
-      border-bottom: 1px solid var(--border);
+    /* Encabezado */
+    .page-header {
+      padding: 40px 0 24px;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      border: 1px solid #a7f3d0;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 18px;
+    .page-header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+      letter-spacing: -0.025em;
     }
 
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10b981;
-    }
-
-    h1 {
-      margin: 0 0 16px;
-      font-size: clamp(2rem, 4.2vw, 2.75rem);
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      max-width: 22ch;
-    }
-
-    .hero-desc {
-      margin: 0 0 28px;
-      font-size: 1.08rem;
-      color: var(--text-secondary);
-      max-width: 64ch;
-    }
-
-    .trust-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-    }
-
-    .trust-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 16px;
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .trust-item strong {
-      display: block;
-      color: var(--text);
-      font-size: 0.9rem;
-      margin-bottom: 2px;
-    }
-
-    /* Sección de herramientas */
-    .section {
-      padding: 44px 0 24px;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .section-head h2 {
+    .page-header p {
       margin: 0;
-      font-size: 1.35rem;
-      letter-spacing: -0.02em;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
     }
 
-    .section-head p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
+    /* Grid de calculadoras */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 20px;
+      padding: 12px 0 44px;
     }
 
-    .tool-card {
+    .calc-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 26px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 22px;
+      gap: 20px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
-    .tool-card:hover {
-      transform: translateY(-3px);
+    .calc-card:hover {
+      transform: translateY(-2px);
       box-shadow: var(--shadow-md);
       border-color: var(--border-hover);
     }
 
-    .tool-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .tool-category {
-      font-size: 0.76rem;
+    .calc-tag {
+      display: inline-block;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 6px;
+      margin-bottom: 12px;
     }
 
-    .tool-currency {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .tool-card h3 {
-      margin: 0 0 10px;
-      font-size: 1.2rem;
+    .calc-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
       letter-spacing: -0.015em;
-      color: var(--text);
     }
 
-    .tool-card p {
+    .calc-card p {
       margin: 0;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--text-secondary);
     }
 
-    .tool-link {
+    .calc-link {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 11px 16px;
-      border-radius: 9px;
-      background: var(--primary);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: background 0.15s ease;
+      gap: 6px;
     }
 
-    .tool-link:hover {
-      background: #1e293b;
+    .calc-link:hover {
+      color: var(--accent);
     }
 
-    /* Accesos directos a calculadoras individuales */
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .quick-item {
+    /* Criterio de uso */
+    .criteria {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.92rem;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s ease, transform 0.15s ease, color 0.15s ease;
-    }
-
-    .quick-item:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .quick-arrow {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    /* Bloque de transparencia */
-    .methodology {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 26px;
-      margin: 24px 0 48px;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 40px;
       box-shadow: var(--shadow-sm);
     }
 
-    .methodology h2 {
-      margin: 0 0 8px;
-      font-size: 1.1rem;
+    .criteria h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
     }
 
-    .methodology p {
+    .criteria p {
       margin: 0;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: var(--text-secondary);
     }
 
-    /* Pie de página institucional */
+    /* Pie de página */
     footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 32px 0 40px;
-      font-size: 0.88rem;
+      padding: 24px 0 32px;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
-    .footer-top {
+    .footer-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 16px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
     }
 
     .footer-links {
       display: flex;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
     }
 
@@ -366,12 +223,6 @@
 
     .footer-links a:hover {
       color: var(--accent);
-    }
-
-    .footer-bottom {
-      padding-top: 16px;
-      font-size: 0.82rem;
-      color: var(--muted);
     }
 
     /* Bloqueo Anti-AdBlock */
@@ -440,207 +291,37 @@
   <header class="navbar">
     <div class="container navbar-inner">
       <a class="brand" href="https://jbrayhang.github.io/">
-        <span class="brand-mark">JB</span>
-        <span>JBrayhanG · Finanzas &amp; Utilidades</span>
+        JBrayhanG <span>· Finanzas</span>
       </a>
-      <nav class="nav-links" aria-label="Navegación principal">
-        <a href="https://jbrayhang.github.io/calculadoras-finanzas/">Finanzas</a>
+      <nav class="nav-links" aria-label="Navegación">
+        <a href="https://jbrayhang.github.io/">Inicio</a>
         <a href="https://jbrayhang.github.io/JBrayhanG-comisiones-freelance/">Comisiones</a>
         <a href="https://jbrayhang.github.io/conversores-rapidos/">Conversores</a>
-        <a href="https://jbrayhang.github.io/calculadoras-finanzas/contacto.html">Contacto</a>
+        <a href="contacto.html">Contacto</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        <span>Plataforma abierta · Sin registro ni recopilación de datos bancarios</span>
-      </div>
-      <h1>Calculadoras financieras y herramientas de cálculo profesional</h1>
-      <p class="hero-desc">
-        Un entorno limpio y directo para estimar comisiones de pago, márgenes, porcentajes y proyecciones financieras en USD y EUR con fórmulas transparentes.
-      </p>
-
-      <div class="trust-bar">
-        <div class="trust-item">
-          <strong>Cálculo local en tu navegador</strong>
-          Los montos ingresados no se almacenan ni se envían a servidores externos.
-        </div>
-        <div class="trust-item">
-          <strong>Desglose claro en USD y EUR</strong>
-          Resultados estructurados para cotizar, facturar y planificar con precisión.
-        </div>
-        <div class="trust-item">
-          <strong>Uso libre e inmediato</strong>
-          Acceso directo sin cuentas, suscripciones ni pasos intermedios.
-        </div>
-      </div>
+    <section class="page-header">
+      <h1>Herramientas disponibles</h1>
+      <p>Elige la calculadora según el escenario que desees simular.</p>
     </section>
 
-    <section class="section" aria-label="Herramientas disponibles">
-      <div class="section-head">
+    <section class="cards-grid" aria-label="Calculadoras financieras">
+      <article class="calc-card">
         <div>
-          <h2>Módulos principales</h2>
-          <p>Selecciona el portal según el tipo de cálculo que necesites realizar.</p>
+          <span class="calc-tag">Vivienda · USD / EUR</span>
+          <h2>Calculadora de Cuota Hipotecaria</h2>
+          <p>Calcula el pago mensual de una hipoteca fija, intereses totales y desglose para compradores en EE. UU. y España.</p>
         </div>
-      </div>
+        <a class="calc-link" href="calculadoras/calculadora-hipoteca-eeuu-espana.html">Abrir calculadora →</a>
+      </article>
 
-      <div class="cards-grid">
-        <article class="tool-card">
-          <div>
-            <div class="tool-meta">
-              <span class="tool-category">Planificación</span>
-              <span class="tool-currency">USD · EUR</span>
-            </div>
-            <h3>Calculadoras Financieras</h3>
-            <p>Simulaciones y cálculos financieros estructurados para evaluar escenarios, montos y proyecciones con claridad.</p>
-          </div>
-          <a class="tool-link" href="https://jbrayhang.github.io/calculadoras-finanzas/">Abrir herramienta</a>
-        </article>
-
-        <article class="tool-card">
-          <div>
-            <div class="tool-meta">
-              <span class="tool-category">Pagos y tarifas</span>
-              <span class="tool-currency">PayPal · Stripe</span>
-            </div>
-            <h3>Comisiones y Pagos Freelance</h3>
-            <p>Calcula cuánto recibes neto tras comisiones y cuál es el monto exacto a facturar para cubrir tarifas de procesamiento.</p>
-          </div>
-          <a class="tool-link" href="https://jbrayhang.github.io/JBrayhanG-comisiones-freelance/">Abrir herramienta</a>
-        </article>
-
-        <article class="tool-card">
-          <div>
-            <div class="tool-meta">
-              <span class="tool-category">Cálculo diario</span>
-              <span class="tool-currency">% · Impuestos</span>
-            </div>
-            <h3>Conversores Rápidos</h3>
-            <p>Obtén al instante porcentajes, incrementos por impuestos (IVA / Sales Tax) y precios con descuento aplicado.</p>
-          </div>
-          <a class="tool-link" href="https://jbrayhang.github.io/conversores-rapidos/">Abrir herramienta</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" aria-label="Acceso directo a calculadoras financieras">
-      <div class="section-head">
+      <article class="calc-card">
         <div>
-          <h2>Calculadoras financieras directas</h2>
-          <p>Abre cada herramienta en un clic sin pasos intermedios.</p>
+          <span class="calc-tag">Presupuesto mensual</span>
+          <h2>Calculadora de Presupuesto 50/30/20</h2>
+          <p>Distribuye tu ingreso neto mensual en necesidades, gastos personales y ahorro en dólares o euros.</p>
         </div>
-      </div>
-
-      <div class="quick-grid">
-        <a class="quick-item" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-tarifa-freelance-remoto.html">
-          <span>Tarifa por Hora Freelance</span>
-          <span class="quick-arrow">→</span>
-        </a>
-        <a class="quick-item" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-hipoteca-eeuu-espana.html">
-          <span>Cuota Hipotecaria (USD / EUR)</span>
-          <span class="quick-arrow">→</span>
-        </a>
-        <a class="quick-item" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-regla-50-30-20.html">
-          <span>Presupuesto 50/30/20</span>
-          <span class="quick-arrow">→</span>
-        </a>
-        <a class="quick-item" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-fondo-emergencia.html">
-          <span>Fondo de Emergencia</span>
-          <span class="quick-arrow">→</span>
-        </a>
-        <a class="quick-item" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-amortizacion-prestamo.html">
-          <span>Préstamo Personal y Cuotas</span>
-          <span class="quick-arrow">→</span>
-        </a>
-        <a class="quick-item" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-roi-inversion.html">
-          <span>Retorno de Inversión (ROI)</span>
-          <span class="quick-arrow">→</span>
-        </a>
-        <a class="quick-item" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-ahorro-jubilacion.html">
-          <span>Ahorro para Jubilación</span>
-          <span class="quick-arrow">→</span>
-        </a>
-        <a class="quick-item" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/calculadora-punto-equilibrio.html">
-          <span>Punto de Equilibrio</span>
-          <span class="quick-arrow">→</span>
-        </a>
-        <a class="quick-item" href="https://jbrayhang.github.io/calculadoras-finanzas/calculadoras/interes-compuesto.html">
-          <span>Interés Compuesto</span>
-          <span class="quick-arrow">→</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="methodology" aria-label="Aviso de transparencia y uso">
-      <h2>Transparencia y alcance de los resultados</h2>
-      <p>
-        Todas las calculadoras de este portal ofrecen estimaciones matemáticas orientativas basadas en parámetros estándar y en los datos ingresados por el usuario. Antes de emitir facturas definitivas o ejecutar operaciones financieras, verifica las comisiones vigentes de tu proveedor de pago o normativa fiscal aplicable.
-      </p>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="footer-top">
-        <strong>JBrayhanG · Herramientas Web</strong>
-        <div class="footer-links">
-          <a href="https://jbrayhang.github.io/calculadoras-finanzas/privacidad.html">Política de Privacidad</a>
-          <a href="https://jbrayhang.github.io/calculadoras-finanzas/terminos.html">Términos de Uso</a>
-          <a href="https://jbrayhang.github.io/calculadoras-finanzas/contacto.html">Contacto</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        © 2026 JBrayhanG · Consultas y soporte: brayhangonzalez26@gmail.com
-      </div>
-    </div>
-  </footer>
-
-  <!-- Aviso Anti-AdBlock -->
-  <div id="adblock-wall" role="dialog" aria-modal="true" aria-labelledby="adblock-title">
-    <div class="adblock-card">
-      <h2 id="adblock-title">Activa los anuncios para continuar</h2>
-      <p>
-        El acceso gratuito a estas herramientas se sostiene mediante publicidad. Detectamos que el script de anuncios está bloqueado o desactivado; desactiva tu bloqueador para este sitio y recarga.
-      </p>
-      <button type="button" class="adblock-btn" onclick="location.reload()">Ya lo desactivé, recargar</button>
-      <div class="adblock-legal">
-        <a href="https://jbrayhang.github.io/calculadoras-finanzas/privacidad.html">Privacidad</a> ·
-        <a href="https://jbrayhang.github.io/calculadoras-finanzas/terminos.html">Términos</a> ·
-        <a href="https://jbrayhang.github.io/calculadoras-finanzas/contacto.html">Contacto</a>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      function checkAdsBlocked() {
-        const bait = document.createElement('div');
-        bait.className = 'adsbox ad-placement pub_300x250';
-        bait.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;';
-        document.body.appendChild(bait);
-
-        setTimeout(function () {
-          const baitHidden = !bait || bait.offsetParent === null || bait.offsetHeight === 0;
-          const scriptBlocked = !window.adsbygoogle;
-          if (bait) bait.remove();
-
-          if (scriptBlocked || baitHidden) {
-            const wall = document.getElementById('adblock-wall');
-            wall.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-          }
-        }, 1800);
-      }
-
-      if (document.readyState === 'complete') {
-        checkAdsBlocked();
-      } else {
-        window.addEventListener('load', checkAdsBlocked);
-      }
-    })();
-  </script>
-</body>
-</html>
+        <a
